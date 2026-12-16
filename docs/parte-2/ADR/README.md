@@ -1,6 +1,6 @@
 # ADR de la Parte 2 (propuesta)
 
-Borrador para revisión del equipo. Todavía no reemplaza a los ADR de [`docs/ADR/`](../ADR/). Cada ADR sigue la [plantilla del repo](../ADR/plantilla.md), con una línea extra: los requisitos que valida.
+Borrador para revisión del equipo. Todavía no reemplaza a los ADR de [`docs/ADR/`](../../ADR/). Cada ADR sigue la [plantilla del repo](../../ADR/plantilla.md), con una línea extra: los requisitos que valida.
 
 ## Obligatorios
 
