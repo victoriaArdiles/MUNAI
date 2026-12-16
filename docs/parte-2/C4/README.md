@@ -1,6 +1,6 @@
-# Diagramas C4 de la Parte 2 (propuesta)
+# Diagramas C4 de la Parte 2
 
-Borrador para revisión del equipo. Todavía no reemplaza a los diagramas de [`docs/C4/`](../../C4/). Coinciden con los ADR de [`docs/parte-2/ADR/`](../ADR/README.md): lo que decide un ADR se ve en algún diagrama, y cada tecnología dibujada sale de un ADR o del núcleo común que fijaron los instructores.
+Diagramas C4 de la Parte 2. Los de [`docs/C4/`](../../C4/) son los de la Parte 1. Coinciden con los ADR de [`docs/parte-2/ADR/`](../ADR/README.md): lo que decide un ADR se ve en algún diagrama, y cada tecnología dibujada sale de un ADR o del núcleo común que fijaron los instructores.
 
 El sistema aparece como «Plataforma académica» en todos los niveles.
 
@@ -62,7 +62,7 @@ Cada diagrama tiene también su versión `.svg` en esta carpeta.
 | [ADR-0011](../ADR/0011-kafka-en-contenedor.md) · Kafka en contenedor | C2: Kafka KRaft en ECS sobre EC2 con EBS y 7 días de retención |
 | [ADR-0012](../ADR/0012-api-gateway-con-spring-cloud-gateway.md) · Spring Cloud Gateway | C2: API Gateway con Spring Cloud Gateway en ECS tras un ALB; valida el JWT, enruta `/api/v1/**` y `/ws`, limita peticiones, aplica CORS y propaga el correlation id. C3: el gateway es un contenedor del mismo sistema |
 
-Tres elementos del C2 y del C3 vienen del núcleo común que fijaron los instructores y todavía no tienen ADR propio: la llamada gRPC `ValidateSubmission` de `grading-service` a `submission-service`, los avisos en tiempo real por WSS/STOMP a través del gateway y el patrón outbox.
+Tres elementos del C2 y del C3 vienen del núcleo común que fijaron los instructores, por eso no tienen ADR propio: la llamada gRPC `ValidateSubmission` de `grading-service` a `submission-service`, los avisos en tiempo real por WSS/STOMP a través del gateway y el patrón outbox.
 
 ## Eventos en Kafka
 

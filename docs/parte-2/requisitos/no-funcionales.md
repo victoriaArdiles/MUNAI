@@ -1,6 +1,6 @@
-# Requisitos no funcionales de la Parte 2 (propuesta)
+# Requisitos no funcionales de la Parte 2
 
-Tablas de NFR con su SLI y su SLO, por requisito y por servicio. Es un borrador para que lo revise el equipo. Las metas las fijaron los instructores; los SLI, los SLO y la forma de medir son la propuesta del equipo y siguen los ADR de [`docs/parte-2/ADR/`](../ADR/README.md). Los nombres de los servicios son los de los [diagramas C4](../C4/README.md).
+Tablas de NFR con su SLI y su SLO, por requisito y por servicio, y los quality gates del pipeline. Las metas las fijaron los instructores; los SLI, los SLO, la forma de medir y los umbrales de los gates los fijó el equipo y siguen los ADR de [`docs/parte-2/ADR/`](../ADR/README.md). Los nombres de los servicios son los de los [diagramas C4](../C4/README.md).
 
 Carga de referencia (la fijaron los instructores): 500 usuarios registrados, 150 concurrentes y 2.000 entregas por semana, con picos de 50 entregas por minuto.
 
@@ -65,6 +65,21 @@ Ventana de 30 días = 43.200 min.
 | < 1 % de 5xx | 1 de cada 100 respuestas | — | Cada servicio. En `POST /submissions`, con unas 8.600 entregas al mes, son hasta 86 respuestas 5xx. Una entrega con 5xx no está confirmada: el estudiante reintenta y no cuenta como pérdida |
 
 Si un servicio gasta su presupuesto antes de que termine la ventana, el equipo prioriza la estabilidad sobre las funciones nuevas hasta recuperarlo.
+
+## Quality gates
+
+Un quality gate es un control automático del pipeline de Jenkins: si no se cumple el umbral, el cambio no avanza. Las herramientas son las del núcleo común (Jenkins, SonarQube, tests de contrato, staging, Lighthouse, OWASP ZAP y blue-green). La imagen de un servicio solo se sube a ECR si pasa los gates 1 a 5.
+
+| # | Gate | Herramienta | Cuándo corre | Pasa si | Si falla | NFR |
+|---|---|---|---|---|---|---|
+| 1 | Build y tests | Jenkins: Maven, pytest y tests de Angular | Cada pull request | El build compila y el 100 % de los tests unitarios y de integración pasa. Cobertura ≥ 80 % en el código nuevo | Bloquea el merge | NFR-06, NFR-10, NFR-19 |
+| 2 | Calidad del código | SonarQube | Cada pull request | 0 bugs y 0 vulnerabilidades nuevas, 0 security hotspots sin revisar y duplicación ≤ 3 % en el código nuevo | Bloquea el merge | NFR-06, NFR-09 |
+| 3 | Tests de contrato | Tests de contrato contra los OpenAPI, el `.proto` de gRPC y los esquemas de los 7 eventos de Kafka | Cada pull request | El 100 % de los contratos pasa: ningún cambio rompe a un consumidor | Bloquea el merge | NFR-07, NFR-10 |
+| 4 | Autorización y datos | Pruebas negativas de autorización y test del anonimizador del `ai-service` | Cada pull request | El 100 % de las pruebas negativas devuelve 403 o 404. 0 datos personales en los prompts del corpus de prueba. 0 subidas de archivo aceptadas | Bloquea el merge | NFR-04, NFR-09, NFR-19 |
+| 5 | Rendimiento web | Lighthouse CI con perfil móvil | Cada pull request que toca la Web SPA | LCP ≤ 2,5 s, INP ≤ 200 ms y CLS ≤ 0,1 en los flujos críticos | Bloquea el merge | NFR-02 |
+| 6 | Seguridad dinámica | OWASP ZAP baseline | En staging, antes de cada release | 0 alertas altas | Bloquea el paso a producción | NFR-09 |
+| 7 | Carga | k6 en staging | En staging, antes de cada release | 150 usuarios virtuales y 50 entregas/min durante 15 min, con p95 ≤ 300 ms en lecturas, ≤ 800 ms en `POST /submissions` y 5xx < 1 % | Bloquea el paso a producción | NFR-01, NFR-03, NFR-06 |
+| 8 | Despliegue blue-green | Jenkins y ECS Fargate | En producción, en cada release | `/actuator/health` en verde en el entorno nuevo, y en sus primeros 10 min p95 dentro de la meta y 5xx < 1 % | El tráfico vuelve al entorno anterior | NFR-05, NFR-06 |
 
 ## NFR ↔ ADR
 
