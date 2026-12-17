@@ -25,8 +25,8 @@ Los 28 requisitos funcionales (RF) del proyecto, con el número y el nombre que 
 | RF-18 | Revisión en DOT | Calificación | MVP | [0003](../ADR/0003-guardar-enlaces-a-dot-y-byte.md) |
 | RF-19 | Rúbrica y feedback | Calificación | MVP | — |
 | RF-21 | Libro de notas y CSV | Calificación | MVP | — |
-| RF-23 | Avisos a curso o grupo | Comunicación | MVP | [0001](../ADR/0001-cuatro-microservicios-y-ai-service.md), [0010](../ADR/0010-amazon-bedrock-y-pgvector.md) |
-| RF-24 | Hilos estilo Dot threads | Comunicación | MVP | [0001](../ADR/0001-cuatro-microservicios-y-ai-service.md), [0010](../ADR/0010-amazon-bedrock-y-pgvector.md) |
+| RF-23 | Avisos a curso o grupo | Comunicación | MVP | [0001](../ADR/0001-cuatro-microservicios-y-ai-service.md), [0002](../ADR/0002-notificar-por-eventos-de-kafka.md), [0010](../ADR/0010-amazon-bedrock-y-pgvector.md) |
+| RF-24 | Hilos estilo Dot threads | Comunicación | MVP | [0001](../ADR/0001-cuatro-microservicios-y-ai-service.md), [0002](../ADR/0002-notificar-por-eventos-de-kafka.md), [0010](../ADR/0010-amazon-bedrock-y-pgvector.md) |
 | RF-25 | Mensaje privado | Comunicación | Stretch | — |
 | RF-26 | In-app en tiempo real | Notificaciones | MVP | [0002](../ADR/0002-notificar-por-eventos-de-kafka.md) |
 | RF-27 | Email y push | Notificaciones | MVP | [0002](../ADR/0002-notificar-por-eventos-de-kafka.md), [0005](../ADR/0005-app-movil-con-pwa-y-capacitor.md) |

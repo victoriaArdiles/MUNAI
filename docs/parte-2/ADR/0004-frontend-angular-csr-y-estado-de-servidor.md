@@ -1,6 +1,7 @@
 # ADR-0004: Construir el frontend con Angular, CSR y estado de servidor cacheado
 
 Fecha: 2026-12-16   ·   Estado: Aceptado
+Decisores: Equipo de MUNAI
 Valida: NFR-02, NFR-14, NFR-15
 
 ## Contexto

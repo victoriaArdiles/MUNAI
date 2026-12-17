@@ -1,6 +1,7 @@
 # ADR-0010: Usar Amazon Bedrock como LLM y pgvector sobre el texto de la plataforma
 
 Fecha: 2026-12-16   ·   Estado: Aceptado
+Decisores: Equipo de MUNAI
 Valida: RF-30, RF-31, RF-23, RF-24, NFR-04, NFR-19
 
 ## Contexto

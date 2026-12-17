@@ -1,6 +1,7 @@
 # ADR-0009: Construir el ai-service con FastAPI
 
 Fecha: 2026-12-16   ·   Estado: Aceptado
+Decisores: Equipo de MUNAI
 Valida: RF-30, RF-31, RF-32
 
 ## Contexto

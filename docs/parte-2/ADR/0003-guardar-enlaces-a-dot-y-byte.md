@@ -1,6 +1,7 @@
 # ADR-0003: Guardar enlaces a DOT y Byte, no archivos
 
 Fecha: 2026-12-16   ·   Estado: Aceptado
+Decisores: Equipo de MUNAI
 Valida: RF-09, RF-10, RF-13, RF-18, RF-37, NFR-04
 
 ## Contexto

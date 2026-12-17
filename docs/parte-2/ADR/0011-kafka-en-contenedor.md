@@ -1,6 +1,7 @@
 # ADR-0011: Correr Kafka en un contenedor y no en MSK Serverless
 
 Fecha: 2026-12-16   ·   Estado: Aceptado
+Decisores: Equipo de MUNAI
 Valida: NFR-07, NFR-10
 
 ## Contexto

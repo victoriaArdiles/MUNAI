@@ -1,6 +1,7 @@
 # ADR-0012: Implementar el API Gateway con Spring Cloud Gateway
 
 Fecha: 2026-12-16   ·   Estado: Aceptado
+Decisores: Equipo de MUNAI
 Valida: NFR-01, NFR-06, NFR-09
 
 ## Contexto

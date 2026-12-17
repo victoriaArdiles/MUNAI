@@ -1,7 +1,8 @@
 # ADR-0002: Notificar por eventos de Kafka y no con llamadas síncronas
 
 Fecha: 2026-12-16   ·   Estado: Aceptado
-Valida: RF-26, RF-27, NFR-07, NFR-10
+Decisores: Equipo de MUNAI
+Valida: RF-23, RF-24, RF-26, RF-27, NFR-07, NFR-10
 
 ## Contexto
 
@@ -9,7 +10,7 @@ Una entrega o una nota no puede fallar porque el correo o el push estén caídos
 
 Las metas son:
 
-- Aviso in-app en menos de 5 s y push en menos de 1 min (NFR-07).
+- Aviso in-app en menos de 5 s, push en menos de 1 min y correo en menos de 2 min (NFR-07).
 - Confirmación de la entrega con p95 ≤ 800 ms.
 - Cero entregas confirmadas perdidas (NFR-10).
 
@@ -17,8 +18,9 @@ Las metas son:
 
 Usaremos eventos de Kafka:
 
-- `submission-service` y `grading-service` publican sus eventos con outbox.
-- `notification-service` consume `AssignmentPublished`, `MaterialPublished`, `SubmissionCreated`, `SubmissionGraded`, `GradesPublished` y `QuestionRouted`.
+- `submission-service` (`AssignmentPublished`, `SubmissionCreated`) y `grading-service` (`SubmissionGraded`, `GradesPublished`) publican sus eventos con outbox. `ai-service` publica `QuestionRouted`.
+- `academic-service` publica `EnrollmentCreated` al inscribir a un usuario, `MaterialPublished` al publicar un material, y `AnnouncementPublished` y `MentionCreated` para avisos y menciones de RF-23 y RF-24.
+- `notification-service` consume los eventos publicados por el catálogo C2: `EnrollmentCreated`, `AnnouncementPublished`, `MentionCreated`, `MaterialPublished`, `AssignmentPublished`, `SubmissionCreated`, `SubmissionGraded`, `GradesPublished` y `QuestionRouted`.
 - Cada consumidor es idempotente: guarda el `eventId` procesado y descarta los repetidos.
 - Tras 3 reintentos con espera creciente, el mensaje va a un dead letter topic (`<topic>.DLT`).
 - `notification-service` entrega por STOMP (in-app), SES (correo) y FCM (push), según las preferencias del usuario.

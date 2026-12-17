@@ -1,6 +1,7 @@
 # ADR-0001: Dividir el backend en 4 microservicios Spring Boot y un ai-service
 
 Fecha: 2026-12-16   ·   Estado: Aceptado
+Decisores: Equipo de MUNAI
 Valida: NFR-01, NFR-03, NFR-05, NFR-06, RF-23, RF-24, RF-35, RF-36
 
 ## Contexto
@@ -21,9 +22,9 @@ Usaremos 5 servicios, cada uno con su esquema de base de datos:
 
 | Servicio | Responsabilidad |
 |---|---|
-| `academic-service` | Usuarios y roles por programa, cursos, materiales, inscripciones, calendario, avisos (RF-23) e hilos con menciones (RF-24) |
-| `submission-service` | Tareas, entregas por enlace, versiones y hora del servidor. Usa outbox |
-| `grading-service` | Rúbricas, notas, libro de notas y dashboard (RF-35) con CQRS. Usa outbox |
+| `academic-service` | Usuarios y roles por programa, cursos, materiales, inscripciones, calendario, avisos (RF-23) e hilos con menciones (RF-24). Publica `EnrollmentCreated`, `MaterialPublished`, `AnnouncementPublished` y `MentionCreated` |
+| `submission-service` | Tareas, entregas por enlace, versiones y hora del servidor. Usa outbox. Publica `AssignmentPublished` y `SubmissionCreated`, guarda una proyección local de inscripciones (`EnrollmentCreated`) y valida entregas por gRPC para `grading-service` |
+| `grading-service` | Rúbricas, notas, libro de notas y dashboard (RF-35) con CQRS. Usa outbox. Publica `SubmissionGraded` y `GradesPublished`, consume `EnrollmentCreated`, `AssignmentPublished` y `SubmissionCreated`, y valida la entrega por gRPC con `submission-service` |
 | `notification-service` | Avisos in-app (WebSocket/STOMP), correo, push y preferencias |
 | `ai-service` | `/intent`, `/ask` y `/similar` (stretch) |
 
@@ -46,6 +47,7 @@ Desventajas:
 
 - Hay que pagar 5 servicios y el gateway en Fargate.
 - La consistencia entre servicios es eventual: hacen falta outbox, consumidores idempotentes y trazas distribuidas.
+- `grading-service` llama por gRPC a `submission-service` (`ValidateSubmission`) antes de guardar una nota. Si `submission-service` cae, no se pueden guardar notas, pero las entregas y los avisos siguen funcionando.
 
 ## Cuando revisar esta decision
 

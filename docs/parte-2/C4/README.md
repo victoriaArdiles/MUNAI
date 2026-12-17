@@ -8,7 +8,7 @@ El sistema aparece como «Plataforma académica» en todos los niveles.
 
 ### C1 · Contexto
 
-Quién usa el sistema y con qué sistemas externos habla. Aparecen los cuatro roles. El mentor va con borde punteado porque queda fuera del MVP (lo decidió el equipo); no aparece en los demás niveles.
+Quién usa el sistema y con qué sistemas externos habla. Aparecen los cuatro roles. El mentor va con borde punteado porque queda fuera del MVP (lo decidió el equipo); aparece en C1 con conexión opcional a la plataforma y en C2 con conexión HTTPS opcional a Web.
 
 ![C1 · Contexto](01-c1-contexto.png)
 
@@ -43,7 +43,7 @@ Cada diagrama tiene también su versión `.svg` en esta carpeta.
 | Recuadro verde | Límite del sistema o del contenedor |
 | Línea continua | Llamada; la etiqueta dice el protocolo (HTTPS, REST, gRPC, Kafka, WSS/STOMP, OIDC, JDBC) |
 | Línea punteada | Solo enlace a DOT y Byte, sin integración por código. En el C4, dependencia o realización UML |
-| Borde punteado | Elemento opcional, fuera del MVP (solo el mentor, en el C1) |
+| Borde punteado | Elemento opcional, fuera del MVP (el mentor, en C1 y C2) |
 
 ## ADR y dónde se ve cada uno
 
@@ -69,6 +69,8 @@ Tres elementos del C2 y del C3 vienen del núcleo común que fijaron los instruc
 | Evento | Publica | Consumen |
 |---|---|---|
 | `EnrollmentCreated` | `academic-service` | `submission-service`, `grading-service`, `notification-service` |
+| `AnnouncementPublished` | `academic-service` | `notification-service` |
+| `MentionCreated` | `academic-service` | `notification-service` |
 | `MaterialPublished` | `academic-service` | `notification-service`, `ai-service` (indexa los materiales) |
 | `AssignmentPublished` | `submission-service` (outbox) | `grading-service`, `notification-service`, `ai-service` (indexa la ficha de la tarea) |
 | `SubmissionCreated` | `submission-service` (outbox) | `grading-service` (bandeja y dashboard), `notification-service` |

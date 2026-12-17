@@ -1,6 +1,7 @@
 # ADR-0008: Usar PostgreSQL en Amazon RDS con JPA, Flyway y pgvector
 
 Fecha: 2026-12-16   ·   Estado: Aceptado
+Decisores: Equipo de MUNAI
 Valida: NFR-05, NFR-10, RF-30
 
 ## Contexto
@@ -39,6 +40,7 @@ Ventajas:
 Desventajas:
 
 - Al usar una sola zona, una falla de la zona implica restaurar el backup (RTO de 1 h).
+- El borrado bajo pedido (NFR-09) se aplica a los datos operativos. Los backups conservan esos datos hasta 7 días, y después desaparecen solos por la retención.
 
 ## Cuando revisar esta decision
 

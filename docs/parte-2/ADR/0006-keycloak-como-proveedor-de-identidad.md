@@ -1,6 +1,7 @@
 # ADR-0006: Usar Keycloak como proveedor de identidad
 
 Fecha: 2026-12-16   ·   Estado: Aceptado
+Decisores: Equipo de MUNAI
 Valida: RF-01, RF-02, RF-03, NFR-09
 
 ## Contexto
@@ -18,6 +19,7 @@ Usaremos Keycloak:
 - Un realm propio, con Authorization Code + PKCE para web y Capacitor.
 - Tres roles en el realm: administrador, profesor y estudiante.
 - El JWT lleva los roles del usuario.
+- Los roles globales del JWT solo identifican el tipo de usuario. La pertenencia y el rol por programa de RF-02 salen de las inscripciones vigentes administradas por `academic-service`; el servicio verifica además el `programId` concreto.
 - El gateway valida la firma con el JWKS de Keycloak.
 - Cada servicio comprueba el permiso sobre el objeto concreto (curso o programa).
 - Corre con Docker Compose en local y como una tarea de ECS en AWS, con su propio esquema en RDS.
