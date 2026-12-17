@@ -1,6 +1,6 @@
-# ADR de la Parte 2
+# ADR
 
-Decisiones de arquitectura de la Parte 2. Los ADR de [`docs/ADR/`](../../ADR/) son los de la Parte 1. Cada ADR sigue la [plantilla del repo](../../ADR/plantilla.md), con una línea extra: los requisitos que valida.
+ Cada ADR sigue la [plantilla del repo](plantilla.md), con una línea extra: los requisitos que valida.
 
 ## Obligatorios
 

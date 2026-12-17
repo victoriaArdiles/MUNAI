@@ -1,6 +1,6 @@
-# Diagramas C4 de la Parte 2
+# Diagramas C4
 
-Diagramas C4 de la Parte 2. Los de [`docs/C4/`](../../C4/) son los de la Parte 1. Coinciden con los ADR de [`docs/parte-2/ADR/`](../ADR/README.md): lo que decide un ADR se ve en algún diagrama, y cada tecnología dibujada sale de un ADR o del núcleo común que fijaron los instructores.
+Lo que decide un ADR se ve en algún diagrama, y cada tecnología dibujada sale de un ADR o del núcleo común que fijaron los instructores.
 
 El sistema aparece como «Plataforma académica» en todos los niveles.
 

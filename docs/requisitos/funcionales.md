@@ -1,6 +1,6 @@
 # Requisitos funcionales
 
-Los 28 requisitos funcionales (RF) del proyecto, con el número y el nombre que fijaron los instructores. Son la referencia de las citas «Valida: RF-xx» de los [ADR de la Parte 2](../ADR/README.md).
+Los 28 requisitos funcionales (RF) del proyecto, con el número y el nombre que fijaron los instructores. Son la referencia de las citas «Valida: RF-xx» de los ADR.
 
 - Todos son del MVP, salvo los marcados como **Stretch**, que suman puntos.
 - La numeración tiene saltos (no existen RF-14 a RF-16, RF-20, RF-22, RF-28, RF-29, RF-33 ni RF-34). Así la entregaron los instructores.

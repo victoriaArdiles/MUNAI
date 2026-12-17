@@ -1,6 +1,6 @@
-# Requisitos no funcionales de la Parte 2
+# Requisitos no funcionales
 
-Tablas de NFR con su SLI y su SLO, por requisito y por servicio, y los quality gates del pipeline. Las metas las fijaron los instructores; los SLI, los SLO, la forma de medir y los umbrales de los gates los fijó el equipo y siguen los ADR de [`docs/parte-2/ADR/`](../ADR/README.md). Los nombres de los servicios son los de los [diagramas C4](../C4/README.md).
+Tablas de NFR con su SLI y su SLO, por requisito y por servicio, y los quality gates del pipeline. Las metas las fijaron los instructores; los SLI, los SLO, la forma de medir y los umbrales de los gates los fijó el equipo y siguen los ADR. Los nombres de los servicios son los de los [diagramas C4](../C4/README.md).
 
 Carga de referencia (la fijaron los instructores): 500 usuarios registrados, 150 concurrentes y 2.000 entregas por semana, con picos de 50 entregas por minuto.
 
