@@ -1,6 +1,7 @@
 # ADR-0007: Separar los datos con un esquema por servicio en una sola instancia
 
 Fecha: 2026-12-16   ·   Estado: Aceptado
+Decisores: Equipo de MUNAI
 Valida: NFR-05, NFR-10
 
 ## Contexto
@@ -11,7 +12,7 @@ La carga es moderada: 500 usuarios registrados, 150 concurrentes y 2.000 entrega
 
 ## Decisión
 
-Usaremos una instancia de PostgreSQL con un esquema por servicio: `academic`, `submission`, `grading`, `notification` y `ai`.
+Usaremos una instancia de PostgreSQL con un esquema por servicio: `academic`, `submission`, `grading`, `notification` y `ai`. Keycloak usa además su propio esquema, `keycloak` (ver ADR-0006).
 
 - Cada servicio tiene su propio usuario de base de datos, con permisos solo sobre su esquema.
 - Cada servicio tiene sus migraciones de Flyway.

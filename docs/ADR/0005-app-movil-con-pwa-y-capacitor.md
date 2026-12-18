@@ -1,6 +1,7 @@
 # ADR-0005: Empaquetar la app móvil con PWA y Capacitor
 
 Fecha: 2026-12-16   ·   Estado: Aceptado
+Decisores: Equipo de MUNAI
 Valida: RF-27, RF-37, NFR-14, NFR-15
 
 ## Contexto

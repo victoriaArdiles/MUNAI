@@ -1,8 +1,5 @@
-# Parte 2 · Arquitectura
+Arquitectura
 
-Entrega de la Parte 2 de «ADRs y diagramas C4»: la arquitectura que fijaron los instructores como núcleo común, justificada, medida y con las decisiones de la zona libre que tomó el equipo.
-
-Las carpetas [`docs/ADR/`](../ADR/) y [`docs/C4/`](../C4/) son la entrega de la Parte 1.
 
 | Carpeta | Qué hay |
 |---|---|
