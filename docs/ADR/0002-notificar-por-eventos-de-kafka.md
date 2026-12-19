@@ -1,47 +1,26 @@
-# ADR-0002: Notificar por eventos de Kafka y no con llamadas síncronas
-
-Fecha: 2026-12-16   ·   Estado: Aceptado
-Decisores: Equipo de MUNAI
-Valida: RF-23, RF-24, RF-26, RF-27, NFR-07, NFR-10
+# ADR-0002: Implementar comunicación asíncrona entre microservicios mediante eventos de Kafka
 
 ## Contexto
 
-Una entrega o una nota no puede fallar porque el correo o el push estén caídos. Con 50 entregas por minuto en el pico, más las notas, se generan decenas de avisos por minuto.
+Los microservicios necesitan intercambiar información sobre inscripciones, tareas, entregas, calificaciones, materiales y notificaciones sin generar dependencias innecesarias entre sus procesos.
 
-Las metas son:
-
-- Aviso in-app en menos de 5 s, push en menos de 1 min y correo en menos de 2 min (NFR-07).
-- Confirmación de la entrega con p95 ≤ 800 ms.
-- Cero entregas confirmadas perdidas (NFR-10).
+La indisponibilidad de un consumidor no debe impedir que otro servicio complete sus operaciones de negocio.
 
 ## Decisión
 
-Usaremos eventos de Kafka:
+Adoptar una arquitectura orientada a eventos (Event-Driven Architecture), utilizando Apache Kafka como infraestructura de comunicación asíncrona entre microservicios.
 
-- `submission-service` (`AssignmentPublished`, `SubmissionCreated`) y `grading-service` (`SubmissionGraded`, `GradesPublished`) publican sus eventos con outbox. `ai-service` publica `QuestionRouted`.
-- `academic-service` publica `EnrollmentCreated` al inscribir a un usuario, `MaterialPublished` al publicar un material, y `AnnouncementPublished` y `MentionCreated` para avisos y menciones de RF-23 y RF-24.
-- `notification-service` consume los eventos publicados por el catálogo C2: `EnrollmentCreated`, `AnnouncementPublished`, `MentionCreated`, `MaterialPublished`, `AssignmentPublished`, `SubmissionCreated`, `SubmissionGraded`, `GradesPublished` y `QuestionRouted`.
-- Cada consumidor es idempotente: guarda el `eventId` procesado y descarta los repetidos.
-- Tras 3 reintentos con espera creciente, el mensaje va a un dead letter topic (`<topic>.DLT`).
-- `notification-service` entrega por STOMP (in-app), SES (correo) y FCM (push), según las preferencias del usuario.
+- Publish/Subscribe para distribuir eventos de dominio.
+- Transactional Outbox para garantizar la publicación confiable de eventos asociados a transacciones.
+- Consumidores idempotentes para evitar procesamientos duplicados.
+- Reintentos y Dead Letter Topics para gestionar errores.
+- Contratos de eventos versionados.
+- Comunicación síncrona mediante REST o gRPC cuando se requiera una respuesta inmediata.
 
-## Alternativas consideradas
-
-1. REST síncrono de cada servicio a `notification-service` — Se descarta porque acopla la disponibilidad: si notificaciones cae, la entrega falla o el aviso se pierde. Además suma latencia a la confirmación de la entrega, que debe quedar por debajo de 800 ms.
-2. SNS con SQS — Se descarta porque el núcleo común que fijaron los instructores usa Kafka, y porque `grading-service` y `ai-service` necesitan volver a leer eventos, cosa que SQS no permite.
-3. Que cada servicio llame directamente a SES y FCM — Se descarta porque repetiría las preferencias y los reintentos en 4 servicios.
+Las notificaciones, la indexación de materiales, la propagación de inscripciones y la actualización de vistas de consulta son casos de uso de esta arquitectura.
 
 ## Consecuencias
 
-Ventajas:
+Se reduce el acoplamiento temporal entre servicios y se facilita su evolución independiente.
 
-+ La entrega se confirma aunque `notification-service` esté caído. Los avisos pendientes se envían al reconectar.
-
-Desventajas:
-
-- Hay que operar Kafka (ver ADR-0011).
-- Puede haber mensajes duplicados, así que la idempotencia es obligatoria.
-
-## Cuando revisar esta decision
-
-→ Si el retraso del consumidor supera 5 s de forma sostenida o si Kafka sale demasiado caro.
+Como contrapartida, se introduce consistencia eventual, complejidad operativa y la necesidad de monitorear el procesamiento de eventos.
